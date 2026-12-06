@@ -1,3 +1,4 @@
+#if LINUX_ESENT
 namespace Microsoft.Isam.Esent.Interop
 {
     using System;
@@ -311,3 +312,4 @@ namespace Microsoft.Isam.Esent.Interop
     {
     }
 }
+#endif

@@ -1,6 +1,5 @@
 ﻿#region Usings
 using System.CommandLine;
-using System.Diagnostics;
 #endregion
 
 namespace CODA.NtdsAudit;
@@ -115,11 +114,6 @@ public static class Program
     }
     #endregion
     #region Functions
-    [Conditional("DEBUG")]
-    private static void LaunchDebugger()
-    {
-        if (!Debugger.IsAttached) { Debugger.Launch(); }
-    }
     private static void PrintConsoleStatistics(NtdsAuditor ntds, DateTime baseDateTime)
     {
         Console.WriteLine();
