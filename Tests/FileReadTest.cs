@@ -26,7 +26,7 @@ public class NTDSAudit_FileRead_Test
     public void PrepareDatabaseCache()
     {
         var stopwatch = System.Diagnostics.Stopwatch.StartNew();
-        NtdsAuditor.ShowDebugOutput = true;
+        NtdsAuditor.ShowDebugOutput = false;
         NtdsAuditor.PrepareDatabaseCache(TestHelpers.NtdsPath);
         stopwatch.Stop();
         TestContext.Out.WriteLine($"Fixture cache warm-up: {stopwatch.Elapsed}");
@@ -41,29 +41,45 @@ public class NTDSAudit_FileRead_Test
     private readonly int disabledUserCount = 16;
     private readonly int filteredDisabledUserCount = 0;
     private readonly int expiredUserCount = 0;
+#pragma warning disable 0414
     private readonly int filteredExpiredUserCount = 0;
+#pragma warning restore 0414
     private readonly int inactiveuser1YearCount = 86;
     private readonly int inactiveuser90DaysCount = 86;
+#pragma warning disable 0414
     private readonly int filteredInactiveUserCount = 10;
+#pragma warning restore 0414
     private readonly int userNoPasswordCount = 0;
+#pragma warning disable 0414
     private readonly int filteredUserNoPasswordCount = 0;
+#pragma warning restore 0414
     private readonly int userNonExpiryCount = 1;
+#pragma warning disable 0414
     private readonly int filteredUserNonExpiryCount = 0;
+#pragma warning restore 0414
     private readonly int userOldPassword1Year = 0;
     private readonly int userOldPassword90Days = 0;
+#pragma warning disable 0414
     private readonly int filteredUserOldPassword = 0;
+#pragma warning restore 0414
     private readonly int administratorCount = 1;
     private readonly int domainAdminCount = 1;
     private readonly int enterpriseAdminCount = 1;
     private readonly int schemaAdminCount = 1;
+#pragma warning disable 0414
     private readonly int filteredAdministratorCount = 0;
+#pragma warning restore 0414
     private readonly int computerCount = 101;
     private readonly int filteredComputerCount = 0;
     private readonly int disabledComputerCount = 0;
+#pragma warning disable 0414
     private readonly int filteredDisabledComputerCount = 0;
+#pragma warning restore 0414
     private readonly int inactiveComputer1YearCount = 100;
     private readonly int inactiveComputer90DayCount = 100;
+#pragma warning disable 0414
     private readonly int filteredInactiveComputerCount = 0;
+#pragma warning restore 0414
     #endregion
     #region Tests
     [Test]
